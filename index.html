@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Life Lab | Animal Reproduction & Development</title>
+<style>
+:root{--ink:#20304b;--muted:#51617a;--purple:#6545b9;--mint:#d9f8e9;--pink:#ffe0ec;--yellow:#fff0b7;--blue:#dceeff;--line:#d9e1ed;--green:#12754c;--red:#a22d53}
+*{box-sizing:border-box}body{margin:0;background:#f5f7ff;color:var(--ink);font:16px/1.55 system-ui,sans-serif}button,select{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #8b53e4;outline-offset:3px}main{max-width:1000px;margin:auto;padding:22px 18px 50px}header{background:linear-gradient(120deg,#ede2ff,#d0f8ef 60%,#fff0b7);padding:28px;border-radius:28px;border:1px solid #d8d9eb}h1{font-size:clamp(1.8rem,5vw,3rem);margin:8px 0;line-height:1.12;letter-spacing:-.035em}h2{margin:0 0 8px;font-size:clamp(1.35rem,3vw,1.8rem)}p{margin:8px 0}.eyebrow{font-size:.78rem;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:#51418f}.stats{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}.pill{background:white;border:1px solid #d8d9eb;padding:6px 12px;border-radius:99px;font-weight:700;font-size:.9rem}.progress{height:10px;background:#e0e5ee;border-radius:20px;overflow:hidden;margin:13px 0 5px}.progress div{height:100%;width:0;background:linear-gradient(90deg,#6545b9,#1c9f77);transition:width .25s}nav{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:18px 0}nav button{border:1px solid var(--line);background:white;border-radius:14px;padding:10px 5px;color:var(--ink);font-weight:750}nav button[aria-current=true]{background:var(--purple);color:white;border-color:var(--purple)}nav .done{box-shadow:inset 0 -4px #28b584}nav small{display:block;font-size:.68rem;font-weight:600}.panel{background:#fff;border:1px solid var(--line);padding:24px;border-radius:24px;box-shadow:0 7px 24px #2938540a}.section-label{display:inline-block;background:var(--yellow);border-radius:99px;padding:3px 10px;font-weight:800;font-size:.8rem;margin-bottom:10px}.question{border:1px solid var(--line);border-radius:16px;margin:12px 0;padding:15px;min-width:0}.question:nth-child(4n+1){border-left:5px solid #a88ce8}.question:nth-child(4n+2){border-left:5px solid #5dbca5}.question:nth-child(4n+3){border-left:5px solid #e89abd}.question:nth-child(4n+4){border-left:5px solid #efbd4d}.question legend{font-weight:750;padding:0 5px;max-width:100%}.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}.option{display:flex;gap:10px;align-items:center;background:#f6f8fc;border:1px solid var(--line);padding:9px 12px;border-radius:12px;cursor:pointer}.option:has(input:checked){background:#eee7ff;border-color:#8565ce}.option input{accent-color:var(--purple);flex-shrink:0}select{background:#f8faff;border:1px solid #aab9cf;border-radius:10px;color:var(--ink);width:100%;padding:10px;min-height:46px}label.field{display:block;font-weight:650;margin:8px 0 4px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.diagram-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.diagram{border-radius:14px;background:#f2faf7;padding:10px;text-align:center}.diagram svg{width:100%;height:auto;max-height:116px}.diagram .question{margin:5px 0;padding:8px;border:0}.diagram legend{font-size:1rem}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.btn{background:var(--purple);border:0;border-radius:12px;color:white;min-height:44px;padding:10px 17px;font-weight:750}.secondary{background:#e8edfb;color:var(--ink)}.ghost{background:white;border:1px solid var(--line);color:var(--ink)}.btn:disabled{opacity:.45;cursor:not-allowed}.feedback{margin:8px 0 0;font-weight:700;font-size:.9rem}.correct{color:var(--green)}.incorrect{color:var(--red)}.question.good{background:#f0fff6;border-color:#70cf9e}.question.bad{background:#fff3f7;border-color:#e6a0b9}.question.review{border-color:#d9c375}.notice{padding:14px;background:#e9f8ff;border-radius:14px;margin-top:16px}.scorebox{background:#e4f8ef;border-radius:18px;padding:18px;margin:18px 0}#sectionScore{font-weight:800}.section-score{font-size:.9rem;color:var(--muted)}.footer{text-align:center;color:var(--muted);font-size:.9rem;margin:20px 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:650px){main{padding:12px}header,.panel{padding:18px}nav{grid-template-columns:repeat(3,1fr)}.grid,.diagram-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.options{grid-template-columns:1fr}}@media(max-width:370px){.grid{grid-template-columns:1fr}.btn{padding:9px 12px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body><main>
+<header><div class="eyebrow">Life Lab · Biology practice</div><h1>Reproduction &amp; Development in Animals</h1><p>Explore gametes, embryonic stages, metamorphosis and vertebrate reproduction.</p><div class="stats"><span class="pill">6 challenges</span><span class="pill">48 marks</span><span class="pill" id="score">Not checked yet</span></div><div class="progress" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="48" aria-valuenow="0"><div id="bar"></div></div><small id="progressText">0 of 48 answers completed</small></header>
+<nav id="nav" aria-label="Challenges"></nav>
+<section class="panel" id="panel" aria-labelledby="sectionTitle"></section>
+<div class="footer">Practise at your own pace · No account or internet connection required</div>
+</main>
+<script>
+'use strict';
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const q=(id,prompt,correct,options,type='select')=>({id,prompt,correct,options:shuffle(options),type});
+const mc=(id,prompt,correct,options)=>q(id,prompt,correct,options,'radio');
+const defs=['Replacement of lost or damaged tissue','Opening into the primitive gut','Solid cluster of embryonic cells','Immature stage unlike the adult','Organ that produces gametes','Stage of major transformation in complete metamorphosis','Series of early cell divisions','Male and female gonads in separate individuals'];
+const dev=['Direct development','Indirect development'];
+const stages=['Zygote','Morula','Blastula','Gastrula'];
+const insects=['Dragonfly','Grasshopper','Butterfly'];
+const features=['Hard calcified eggshell; incubation','Roe and milt released into water','Embryo implants in the uterus','Eggs usually have a soft shell','Eggs with a jelly-like coat laid in water'];
+const order=(id,prompt,correct,items)=>({id,prompt,correct,options:items,type:'order'});
+const sections=[
+{title:'Multiple choice',short:'Choose',intro:'Select one correct answer for each question.',items:[
+mc('a1','Which process produces new individuals without gamete fusion?','Budding',['Cleavage','Budding','Gastrulation','Fertilisation']),
+mc('a2','Which organ produces egg cells?','Ovary',['Testis','Uterus','Ovary','Blastopore']),
+mc('a3','What is a hermaphrodite?','An animal with both types of gonads',['An animal with both types of gonads','An animal without gonads','An animal with only testes','An animal with only ovaries']),
+mc('a4','What is formed by the fusion of two gametes?','Zygote',['Morula','Blastula','Larva','Zygote']),
+mc('a5','Which animal typically uses external fertilisation?','Sea urchin',['Bird','Sea urchin','Mammal','Butterfly']),
+mc('a6','Which embryonic stage is a hollow structure?','Blastula',stages),
+mc('a7','In which stage do germ layers form?','Gastrulation',['Budding','Fertilisation','Gastrulation','Hatching']),
+mc('a8','Which animal undergoes complete metamorphosis?','Butterfly',['Grasshopper','Dragonfly','Snail','Butterfly'])]},
+{title:'Match the concepts',short:'Match',intro:'Choose the definition for each biological term.',items:['Gonad','Dioecious','Cleavage','Morula','Blastopore','Larva','Pupa','Regeneration'].map((s,i)=>q('b'+(i+1),s,defs[[4,7,6,2,1,3,5,0][i]],defs))},
+{title:'Gametes & fertilisation',short:'Compare',intro:'Compare the structures and processes by selecting the correct features.',items:[
+q('c1','Sperm cell: relative size','Small',['Small','Large']),q('c2','Egg cell: relative size','Large',['Small','Large']),
+q('c3','Sperm cell: ability to move','Motile',['Motile','Immotile']),q('c4','Egg cell: ability to move','Immotile',['Motile','Immotile']),
+q('c5','Sperm cell: gonad producing the cell','Testis',['Testis','Ovary']),q('c6','Egg cell: gonad producing the cell','Ovary',['Testis','Ovary']),
+q('c7','External fertilisation: location of gamete fusion','Outside the female body',['Outside the female body','Inside the female reproductive tract']),
+q('c8','Internal fertilisation: location of gamete fusion','Inside the female reproductive tract',['Outside the female body','Inside the female reproductive tract'])]},
+{title:'Embryonic development',short:'Embryo',intro:'Identify the four diagrams, arrange the stages, then match the germ layers to their derivatives.',items:[
+...['Blastula','Zygote','Gastrula','Morula'].map((s,i)=>({...q('d'+(i+1),'Diagram '+String.fromCharCode(65+i),s,stages),diagram:s})),
+order('d5','Arrange diagram letters in developmental order, earliest first.',['B','D','A','C'],['A','B','C','D']),
+q('d6','Outer germ layer (ectoderm)','Epidermis / nervous system',['Epidermis / nervous system','Muscles / circulatory system','Digestive tract lining']),
+q('d7','Middle germ layer (mesoderm)','Muscles / circulatory system',['Epidermis / nervous system','Muscles / circulatory system','Digestive tract lining']),
+q('d8','Inner germ layer (endoderm)','Digestive tract lining',['Epidermis / nervous system','Muscles / circulatory system','Digestive tract lining'])]},
+{title:'Developmental patterns',short:'Life cycles',intro:'Classify development and compare insect life cycles.',items:[
+...['Snail','Frog','Butterfly','Grasshopper','Mammal'].map((s,i)=>q('e'+(i+1),s,[dev[0],dev[1],dev[1],dev[1],dev[0]][i],dev)),
+order('e6','Arrange the butterfly life cycle, earliest first.',['Egg','Caterpillar','Pupa','Adult'],['Adult','Pupa','Egg','Caterpillar']),
+q('e7','Aquatic young with gills; terrestrial adult.','Dragonfly',insects),
+q('e8','Young resembles the adult but lacks wings.','Grasshopper',insects)]},
+{title:'Vertebrates & regeneration',short:'Vertebrates',intro:'Match each animal group to its reproductive feature, then decide whether the statements are true or false.',items:[
+...['Bony fish','Amphibians','Most reptiles','Birds','Placental mammals'].map((s,i)=>q('f'+(i+1),s,features[[1,4,3,0,2][i]],features)),
+mc('f6','Ovoviviparous reptiles retain eggs until they hatch inside the female.','True',['True','False']),
+mc('f7','The yolk supplies nutrients to the developing bird embryo.','True',['True','False']),
+mc('f8','Healing of a broken bone is unrelated to tissue regeneration.','False',['True','False'])]}
+];
+const all=sections.flatMap(s=>s.items);
+let current=0, answers={}, checked={}, solutions={};
+const $=id=>document.getElementById(id);
+const el=(tag,cls,txt)=>{let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
+const complete=item=>item.type==='order'?Array.isArray(answers[item.id])&&answers[item.id].length===item.options.length&&answers[item.id].every(Boolean):Boolean(answers[item.id]);
+const correct=item=>complete(item)&&(item.type==='order'?answers[item.id].every((v,i)=>v===item.correct[i]):answers[item.id]===item.correct);
+function updateStats(){
+ let n=all.filter(complete).length, graded=all.filter(i=>checked[i.id]).length, points=all.filter(i=>checked[i.id]&&correct(i)).length;
+ $('bar').style.width=(n/48*100)+'%';$('bar').parentElement.setAttribute('aria-valuenow',n);$('progressText').textContent=n+' of 48 answers completed';
+ $('score').textContent=graded?'Score: '+points+' / 48'+(graded<48?' (in progress)':''):'Not checked yet';
+ document.querySelectorAll('#nav button').forEach((b,i)=>{const k=sections[i].items.filter(complete).length;b.querySelector('small').textContent=k+'/8 answered';b.classList.toggle('done',k===8);b.setAttribute('aria-current',i===current?'true':'false')});
+}
+function select(options,value,placeholder='Choose an answer…'){
+ const s=el('select');let blank=el('option','',placeholder);blank.value='';s.append(blank);
+ options.forEach(o=>{let opt=el('option','',o);opt.value=o;s.append(opt)});s.value=value||'';return s;
+}
+function change(item,value){answers[item.id]=value;delete checked[item.id];delete solutions[item.id];const f=$('feedback-'+item.id);if(f){f.textContent='';f.className='feedback';f.closest('fieldset').classList.remove('good','bad','review')}updateStats();showSectionScore()}
+function diagram(stage){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 110 100');svg.setAttribute('aria-hidden','true');
+ const add=(name,attrs)=>{let e=document.createElementNS('http://www.w3.org/2000/svg',name);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));svg.append(e)};
+ const cell=(x,y,r=7)=>add('circle',{cx:x,cy:y,r,fill:'#b9e5da',stroke:'#245a62','stroke-width':1.4});
+ if(stage==='Zygote'){cell(55,48,34);add('circle',{cx:55,cy:48,r:10,fill:'#9c80df',stroke:'#4f3d89','stroke-width':1.5})}
+ if(stage==='Morula'){for(let r=-2;r<=2;r++)for(let c=-2;c<=2;c++)if(r*r+c*c<=5)cell(55+c*14,48+r*14)}
+ if(stage==='Blastula'){for(let i=0;i<16;i++)cell(55+31*Math.cos(i*Math.PI/8),48+31*Math.sin(i*Math.PI/8))}
+ if(stage==='Gastrula'){add('path',{d:'M43 82 C0 62 15 9 55 12 C96 9 110 62 67 82 C58 66 76 40 55 37 C34 40 52 66 43 82 Z',fill:'#b9e5da',stroke:'#245a62','stroke-width':2});add('path',{d:'M39 70 C18 44 34 23 55 24 C78 23 92 44 71 70',fill:'none',stroke:'#8e6bd4','stroke-width':2})}
+ return svg;
+}
+function renderItem(item){
+ let f=el('fieldset','question');f.id='q-'+item.id;let legend=el('legend','',item.prompt);f.append(legend);
+ if(item.type==='radio'){let opts=el('div','options');item.options.forEach((o,i)=>{let l=el('label','option'),input=el('input');input.type='radio';input.name=item.id;input.value=o;input.checked=answers[item.id]===o;input.addEventListener('change',()=>change(item,o));l.append(input,el('span','',o));opts.append(l)});f.append(opts)}
+ else if(item.type==='order'){let g=el('div','grid');item.options.forEach((o,i)=>{let holder=el('div'),lab=el('label','field','Position '+(i+1)),s=select(item.options,answers[item.id]?.[i]);s.id=item.id+'-'+i;lab.htmlFor=s.id;s.addEventListener('change',()=>{let vals=[...(answers[item.id]||Array(item.options.length).fill(''))];vals[i]=s.value;change(item,vals)});holder.append(lab,s);g.append(holder)});f.append(g)}
+ else{let s=select(item.options,answers[item.id]);s.setAttribute('aria-label',item.prompt);s.addEventListener('change',()=>change(item,s.value));f.append(s)}
+ let fb=el('p','feedback');fb.id='feedback-'+item.id;fb.setAttribute('aria-live','polite');f.append(fb);return f;
+}
+function paint(item){
+ let f=$('q-'+item.id),fb=$('feedback-'+item.id);if(!f)return;f.classList.remove('good','bad','review');fb.className='feedback';fb.textContent='';
+ if(checked[item.id]){let ok=correct(item);f.classList.add(ok?'good':'bad');fb.classList.add(ok?'correct':'incorrect');fb.textContent=ok?'✓ Correct!':complete(item)?'✕ Not quite. Try again.':'○ Unanswered.'}
+ if(solutions[item.id]){f.classList.add('review');fb.textContent+=(fb.textContent?' ':'')+'Answer: '+(Array.isArray(item.correct)?item.correct.join(' → '):item.correct)}
+}
+function showSectionScore(){let s=sections[current].items;let k=s.filter(x=>checked[x.id]).length;let n=s.filter(x=>checked[x.id]&&correct(x)).length;let node=$('sectionScore');if(node)node.textContent=k?n+' / 8 marks (checked '+k+'/8)':'8 marks available';}
+function render(){
+ let s=sections[current],p=$('panel');p.replaceChildren();p.append(el('div','section-label','CHALLENGE '+(current+1)+' / 6'));
+ let title=el('h2','',s.title);title.id='sectionTitle';title.tabIndex=-1;p.append(title,el('p','',s.intro));
+ if(current===3){let g=el('div','diagram-grid');s.items.slice(0,4).forEach(item=>{let d=el('div','diagram');d.append(diagram(item.diagram),renderItem(item));g.append(d)});p.append(g);s.items.slice(4).forEach(i=>p.append(renderItem(i)))}
+ else if(current===2){let g=el('div','grid');s.items.forEach(i=>g.append(renderItem(i)));p.append(g)}
+ else s.items.forEach(i=>p.append(renderItem(i)));
+ let score=el('div','notice');score.id='sectionScore';score.setAttribute('aria-live','polite');p.append(score);
+ let actions=el('div','actions');const button=(label,cls,fn,disabled=false)=>{let b=el('button','btn '+cls,label);b.type='button';b.disabled=disabled;b.addEventListener('click',fn);actions.append(b)};
+ button('Check answers','',()=>{s.items.forEach(i=>{checked[i.id]=true;paint(i)});updateStats();showSectionScore()});
+ button('Show solutions','secondary',()=>{s.items.forEach(i=>{solutions[i.id]=true;paint(i)})});
+ button('Previous','ghost',()=>go(current-1),current===0);
+ button(current===5?'See results':'Next challenge →','secondary',()=>current===5?finalResults():go(current+1));
+ p.append(actions);s.items.forEach(paint);updateStats();showSectionScore();
+}
+function go(i){current=i;render();$('sectionTitle').focus();$('panel').scrollIntoView({block:'start',behavior:'auto'})}
+function finalResults(){
+ all.forEach(i=>checked[i.id]=true);updateStats();const n=all.filter(correct).length, unanswered=all.filter(i=>!complete(i)).length,p=$('panel');p.replaceChildren();
+ let h=el('h2','','Your results');h.id='sectionTitle';h.tabIndex=-1;p.append(h);let b=el('div','scorebox');b.append(el('h2','',n+' / 48 · '+Math.round(n/48*100)+'%'),el('p','',unanswered?unanswered+' unanswered. Revisit any challenge and try again.':'All challenges answered. Review your results and keep practising!'));p.append(b);
+ sections.forEach((s,i)=>{let n=s.items.filter(correct).length;let row=el('p','',String.fromCharCode(65+i)+'. '+s.title+' — '+n+'/8');let btn=el('button','btn ghost','Review');btn.style.marginLeft='10px';btn.addEventListener('click',()=>go(i));row.append(btn);p.append(row)});
+ let reset=el('button','btn','Start again');reset.addEventListener('click',()=>{answers={};checked={};solutions={};go(0)});p.append(reset);h.focus();p.scrollIntoView({block:'start'});
+}
+sections.forEach((s,i)=>{let b=el('button','',String.fromCharCode(65+i)+' · '+s.short);b.type='button';b.append(el('small','','0/8 answered'));b.addEventListener('click',()=>go(i));$('nav').append(b)});
+render();
+</script></body></html>
